@@ -142,7 +142,7 @@ jobs:
           CONTEXA_VERSION="$CONTEXA_PHASE_TAG" sh ./install.sh
           fixture="$RUNNER_TEMP/contexa-installer-smoke"
           mkdir -p "$fixture/src/main/java/example" "$fixture/src/main/resources"
-          printf '%s\n' "plugins { id 'org.springframework.boot' version '3.3.0' }" \
+          printf '%s\n' "plugins { id 'org.springframework.boot' version '4.2.0' }" \
             'repositories { mavenCentral() }' \
             "dependencies { implementation 'org.springframework.boot:spring-boot-starter-web' }" \
             > "$fixture/build.gradle"
@@ -196,7 +196,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path (Join-Path $fixture 'src\main\java\example') | Out-Null
           $utf8 = New-Object System.Text.UTF8Encoding($false)
           [IO.File]::WriteAllText((Join-Path $fixture 'build.gradle'), (@(
-            "plugins { id 'org.springframework.boot' version '3.3.0' }",
+            "plugins { id 'org.springframework.boot' version '4.2.0' }",
             'repositories { mavenCentral() }',
             "dependencies { implementation 'org.springframework.boot:spring-boot-starter-web' }"
           ) -join "`n") + "`n", $utf8)

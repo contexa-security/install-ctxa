@@ -271,7 +271,7 @@ function createPosixHarness(temp, architecture = posixArchitecture, system = pos
 function posixInstallerEnv(base, harness, publicKeyPath, version = '') {
   const posixShimDir = toPosixPath(harness.shimDir);
   const executablePath = process.platform === 'win32'
-    ? `${posixShimDir}:/mingw64/bin:/usr/bin`
+    ? `${posixShimDir}:/mingw64/bin:/usr/bin:/c/Windows/System32`
     : `${posixShimDir}:${process.env.PATH || '/usr/local/bin:/usr/bin:/bin'}`;
   return {
     PATH: executablePath,
@@ -838,7 +838,7 @@ test('POSIX installer completes a signed Linux x64 installation against a fake r
     const toPosixPath = (value) => value.replace(/^([A-Za-z]):/, (_, drive) => `/${drive.toLowerCase()}`).replace(/\\/g, '/');
     const posixShimDir = toPosixPath(shimDir);
     const env = {
-      PATH: `${posixShimDir}:/mingw64/bin:/usr/bin`,
+      PATH: `${posixShimDir}:/mingw64/bin:/usr/bin:/c/Windows/System32`,
       MSYS2_ENV_CONV_EXCL: 'PATH',
       HOME: toPosixPath(temp),
       CONTEXA_VERSION: '',
@@ -853,7 +853,7 @@ test('POSIX installer completes a signed Linux x64 installation against a fake r
       CONTEXA_HTTP_RETRIES: '1',
     };
     const scriptPath = sh.replace(/\\/g, '/');
-    const result = await run(gitSh, ['-c', `PATH='${posixShimDir}:/mingw64/bin:/usr/bin'; export PATH; exec '${scriptPath}'`], env);
+    const result = await run(gitSh, ['-c', `PATH='${posixShimDir}:/mingw64/bin:/usr/bin:/c/Windows/System32'; export PATH; exec '${scriptPath}'`], env);
     assert.equal(result.code, 0, result.stderr || result.stdout);
     const installed = path.join(installDir, 'contexa').replace(/\\/g, '/');
     const versionResult = spawnSync(gitSh, [installed, '--version'], { encoding: 'utf8' });
