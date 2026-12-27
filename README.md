@@ -23,6 +23,10 @@ Then, in your Spring Boot project:
 contexa init
 ```
 
+On a computer with an NVIDIA graphics card of 8 GB or more and Docker, `contexa model install` in the same folder
+installs the Contexa decision model and sets the project up with it
+([requirements](https://docs.ctxa.ai/en/docs/install/installation-guide#cli-model)).
+
 The installer prints that next step, and when the current terminal cannot see the new command yet,
 the one line that makes it available (`export PATH=...`). New terminals find it on their own:
 the installer adds the folder to `~/.profile`, `~/.bashrc`, `~/.zshrc` (and fish) on Linux/macOS,
@@ -47,7 +51,7 @@ kept.
 
 | Action | Linux / macOS | Windows |
 |---|---|---|
-| Install a specific release | `CONTEXA_VERSION=v0.4.0 sh install.sh` | `$env:CONTEXA_VERSION='v0.4.0'; .\install.ps1` |
+| Install a specific release | `CONTEXA_VERSION=v0.5.0 sh install.sh` | `$env:CONTEXA_VERSION='v0.5.0'; .\install.ps1` |
 | Go back to the previous binary | `sh install.sh rollback` | `.\install.ps1 -Action rollback` |
 | Uninstall | `curl -fsSL https://install.ctxa.ai/uninstall.sh \| sh` | `irm https://install.ctxa.ai/uninstall.ps1 \| iex` |
 | Install somewhere else | `CONTEXA_INSTALL_DIR=/opt/contexa/bin` | `$env:CONTEXA_INSTALL_DIR='D:\tools'` |
@@ -85,6 +89,9 @@ irm https://install.ctxa.ai/install.ps1 | iex
 contexa init
 ```
 
+메모리 8GB 이상의 NVIDIA 그래픽 카드와 Docker가 있으면 같은 폴더에서 `contexa model install`로 Contexa 전용 판정
+모델을 설치하고 프로젝트를 설정할 수 있습니다([필요한 것](https://docs.ctxa.ai/ko/docs/install/installation-guide#cli-model)).
+
 설치가 끝나면 다음 단계를 알려 주고, 지금 터미널이 새 명령을 아직 모르면 바로 쓸 수 있는 한 줄
 (`export PATH=...`)도 알려 줍니다. 새 터미널은 따로 할 일이 없습니다. Linux/macOS는
 `~/.profile`, `~/.bashrc`, `~/.zshrc`(그리고 fish)에, Windows는 사용자 `Path`에 폴더를 추가합니다.
@@ -107,7 +114,7 @@ contexa init
 
 | 작업 | Linux / macOS | Windows |
 |---|---|---|
-| 특정 릴리스 설치 | `CONTEXA_VERSION=v0.4.0 sh install.sh` | `$env:CONTEXA_VERSION='v0.4.0'; .\install.ps1` |
+| 특정 릴리스 설치 | `CONTEXA_VERSION=v0.5.0 sh install.sh` | `$env:CONTEXA_VERSION='v0.5.0'; .\install.ps1` |
 | 직전 바이너리로 되돌리기 | `sh install.sh rollback` | `.\install.ps1 -Action rollback` |
 | 제거 | `curl -fsSL https://install.ctxa.ai/uninstall.sh \| sh` | `irm https://install.ctxa.ai/uninstall.ps1 \| iex` |
 | 다른 위치에 설치 | `CONTEXA_INSTALL_DIR=/opt/contexa/bin` | `$env:CONTEXA_INSTALL_DIR='D:\tools'` |
