@@ -155,9 +155,10 @@ jobs:
             'public class InstallerSmokeApplication {}' \
             > "$fixture/src/main/java/example/InstallerSmokeApplication.java"
           # The CLI side of init/reset; local services, Java and the dependency download are
-          # replaced by the CLI test hooks so this step only depends on the installed binary.
+          # replaced by the CLI test hooks so this step only depends on the installed binary. The runners have no
+          # graphics card, and without one the CLI sets up no local model.
           export CONTEXA_TEST_LOCAL_SERVICES=fake CONTEXA_TEST_DEPENDENCY_CHECK=pass CONTEXA_TEST_JAVA_VERSION=17
-          "$CONTEXA_INSTALL_DIR/contexa" init --yes --dir "$fixture"
+          OPENAI_API_KEY=not-a-key "$CONTEXA_INSTALL_DIR/contexa" init --yes --provider openai --dir "$fixture"
           test -f "$fixture/src/main/resources/config/application.yml"
           "$CONTEXA_INSTALL_DIR/contexa" reset --yes --dir "$fixture"
           test ! -e "$fixture/src/main/resources/config/application.yml"
@@ -211,7 +212,9 @@ jobs:
           $env:CONTEXA_TEST_LOCAL_SERVICES = 'fake'
           $env:CONTEXA_TEST_DEPENDENCY_CHECK = 'pass'
           $env:CONTEXA_TEST_JAVA_VERSION = '17'
-          & $binary init --yes --dir $fixture
+          # The runners have no graphics card, and without one the CLI sets up no local model.
+          $env:OPENAI_API_KEY = 'not-a-key'
+          & $binary init --yes --provider openai --dir $fixture
           if (-not (Test-Path -LiteralPath (Join-Path $fixture 'src\main\resources\config\application.yml'))) { throw 'init did not write the Contexa settings' }
           & $binary reset --yes --dir $fixture
           if (Test-Path -LiteralPath (Join-Path $fixture 'contexa\manifest.json')) { throw 'reset left manifest behind' }
