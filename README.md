@@ -51,7 +51,7 @@ kept.
 
 | Action | Linux / macOS | Windows |
 |---|---|---|
-| Install a specific release | `CONTEXA_VERSION=v0.5.0 sh install.sh` | `$env:CONTEXA_VERSION='v0.5.0'; .\install.ps1` |
+| Install a specific release | `CONTEXA_VERSION=v0.5.3 sh install.sh` | `$env:CONTEXA_VERSION='v0.5.3'; .\install.ps1` |
 | Go back to the previous binary | `sh install.sh rollback` | `.\install.ps1 -Action rollback` |
 | Uninstall | `curl -fsSL https://install.ctxa.ai/uninstall.sh \| sh` | `irm https://install.ctxa.ai/uninstall.ps1 \| iex` |
 | Install somewhere else | `CONTEXA_INSTALL_DIR=/opt/contexa/bin` | `$env:CONTEXA_INSTALL_DIR='D:\tools'` |
@@ -114,7 +114,7 @@ contexa init
 
 | 작업 | Linux / macOS | Windows |
 |---|---|---|
-| 특정 릴리스 설치 | `CONTEXA_VERSION=v0.5.0 sh install.sh` | `$env:CONTEXA_VERSION='v0.5.0'; .\install.ps1` |
+| 특정 릴리스 설치 | `CONTEXA_VERSION=v0.5.3 sh install.sh` | `$env:CONTEXA_VERSION='v0.5.3'; .\install.ps1` |
 | 직전 바이너리로 되돌리기 | `sh install.sh rollback` | `.\install.ps1 -Action rollback` |
 | 제거 | `curl -fsSL https://install.ctxa.ai/uninstall.sh \| sh` | `irm https://install.ctxa.ai/uninstall.ps1 \| iex` |
 | 다른 위치에 설치 | `CONTEXA_INSTALL_DIR=/opt/contexa/bin` | `$env:CONTEXA_INSTALL_DIR='D:\tools'` |
