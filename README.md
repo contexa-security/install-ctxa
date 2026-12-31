@@ -17,6 +17,8 @@ Windows (PowerShell 5.1 or 7):
 irm https://install.ctxa.ai/install.ps1 | iex
 ```
 
+Both commands install the latest version, so there is no version to look up. Run the same command again to update.
+
 Then, in your Spring Boot project:
 
 ```sh
@@ -47,11 +49,21 @@ manifest it points to, and finally the SHA-256 of the binary. The new binary has
 report the expected version before it replaces the old one; on any failure the previous binary is
 kept.
 
+## Versions
+
+| To | Linux / macOS | Windows |
+|---|---|---|
+| Install the latest version | `curl -fsSL https://install.ctxa.ai \| sh` | `irm https://install.ctxa.ai/install.ps1 \| iex` |
+| The same, by name | `curl -fsSL https://install.ctxa.ai \| CONTEXA_VERSION=latest sh` | `$env:CONTEXA_VERSION='latest'; irm https://install.ctxa.ai/install.ps1 \| iex` |
+| Install a specific version | `curl -fsSL https://install.ctxa.ai \| CONTEXA_VERSION=v<version> sh` | `$env:CONTEXA_VERSION='v<version>'; irm https://install.ctxa.ai/install.ps1 \| iex` |
+| See the installed version | `contexa --version` | `contexa --version` |
+
+The [list of releases](https://github.com/contexa-security/contexa-cli/releases) has every version, with the latest one at the top.
+
 ## Other actions
 
 | Action | Linux / macOS | Windows |
 |---|---|---|
-| Install a specific release | `CONTEXA_VERSION=v0.5.3 sh install.sh` | `$env:CONTEXA_VERSION='v0.5.3'; .\install.ps1` |
 | Go back to the previous binary | `sh install.sh rollback` | `.\install.ps1 -Action rollback` |
 | Uninstall | `curl -fsSL https://install.ctxa.ai/uninstall.sh \| sh` | `irm https://install.ctxa.ai/uninstall.ps1 \| iex` |
 | Install somewhere else | `CONTEXA_INSTALL_DIR=/opt/contexa/bin` | `$env:CONTEXA_INSTALL_DIR='D:\tools'` |
@@ -83,6 +95,8 @@ Windows (PowerShell 5.1 또는 7):
 irm https://install.ctxa.ai/install.ps1 | iex
 ```
 
+두 명령 모두 최신 버전을 설치하므로 버전을 확인할 필요가 없습니다. 업데이트할 때는 같은 명령을 다시 실행합니다.
+
 그다음 Spring Boot 프로젝트 폴더에서:
 
 ```sh
@@ -110,11 +124,21 @@ contexa init
 차례로 확인합니다. 새 바이너리가 실제로 실행되어 기대한 버전을 보고해야 기존 바이너리를 바꾸며,
 어느 단계에서 실패해도 기존 바이너리는 그대로 남습니다.
 
+## 버전
+
+| 작업 | Linux / macOS | Windows |
+|---|---|---|
+| 최신 버전 설치 | `curl -fsSL https://install.ctxa.ai \| sh` | `irm https://install.ctxa.ai/install.ps1 \| iex` |
+| 최신 버전을 이름으로 지정하여 설치 | `curl -fsSL https://install.ctxa.ai \| CONTEXA_VERSION=latest sh` | `$env:CONTEXA_VERSION='latest'; irm https://install.ctxa.ai/install.ps1 \| iex` |
+| 특정 버전 설치 | `curl -fsSL https://install.ctxa.ai \| CONTEXA_VERSION=v<버전> sh` | `$env:CONTEXA_VERSION='v<버전>'; irm https://install.ctxa.ai/install.ps1 \| iex` |
+| 설치된 버전 확인 | `contexa --version` | `contexa --version` |
+
+전체 버전은 [릴리스 목록](https://github.com/contexa-security/contexa-cli/releases)에 있으며, 맨 위 항목이 최신 버전입니다.
+
 ## 그 밖의 작업
 
 | 작업 | Linux / macOS | Windows |
 |---|---|---|
-| 특정 릴리스 설치 | `CONTEXA_VERSION=v0.5.3 sh install.sh` | `$env:CONTEXA_VERSION='v0.5.3'; .\install.ps1` |
 | 직전 바이너리로 되돌리기 | `sh install.sh rollback` | `.\install.ps1 -Action rollback` |
 | 제거 | `curl -fsSL https://install.ctxa.ai/uninstall.sh \| sh` | `irm https://install.ctxa.ai/uninstall.ps1 \| iex` |
 | 다른 위치에 설치 | `CONTEXA_INSTALL_DIR=/opt/contexa/bin` | `$env:CONTEXA_INSTALL_DIR='D:\tools'` |
