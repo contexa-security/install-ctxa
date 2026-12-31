@@ -54,7 +54,6 @@ kept.
 | To | Linux / macOS | Windows |
 |---|---|---|
 | Install the latest version | `curl -fsSL https://install.ctxa.ai \| sh` | `irm https://install.ctxa.ai/install.ps1 \| iex` |
-| The same, by name | `curl -fsSL https://install.ctxa.ai \| CONTEXA_VERSION=latest sh` | `$env:CONTEXA_VERSION='latest'; irm https://install.ctxa.ai/install.ps1 \| iex` |
 | Install a specific version | `curl -fsSL https://install.ctxa.ai \| CONTEXA_VERSION=v<version> sh` | `$env:CONTEXA_VERSION='v<version>'; irm https://install.ctxa.ai/install.ps1 \| iex` |
 | See the installed version | `contexa --version` | `contexa --version` |
 
@@ -129,7 +128,6 @@ contexa init
 | 작업 | Linux / macOS | Windows |
 |---|---|---|
 | 최신 버전 설치 | `curl -fsSL https://install.ctxa.ai \| sh` | `irm https://install.ctxa.ai/install.ps1 \| iex` |
-| 최신 버전을 이름으로 지정하여 설치 | `curl -fsSL https://install.ctxa.ai \| CONTEXA_VERSION=latest sh` | `$env:CONTEXA_VERSION='latest'; irm https://install.ctxa.ai/install.ps1 \| iex` |
 | 특정 버전 설치 | `curl -fsSL https://install.ctxa.ai \| CONTEXA_VERSION=v<버전> sh` | `$env:CONTEXA_VERSION='v<버전>'; irm https://install.ctxa.ai/install.ps1 \| iex` |
 | 설치된 버전 확인 | `contexa --version` | `contexa --version` |
 
