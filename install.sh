@@ -507,6 +507,8 @@ trap cleanup EXIT HUP INT TERM
 
 DOWNLOAD_BASE="${CONTEXA_RELEASE_DOWNLOAD_BASE:-$DEFAULT_DOWNLOAD_BASE}"
 write_public_key "$PUBLIC_KEY"
+# "latest" means the version the signed channel names, the same as asking for no version.
+case "${CONTEXA_VERSION:-}" in [Ll][Aa][Tt][Ee][Ss][Tt]) CONTEXA_VERSION= ;; esac
 if [ -n "${CONTEXA_VERSION:-}" ]; then
   VERSION=$CONTEXA_VERSION
   RESOLVED_CHANNEL=

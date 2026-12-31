@@ -577,6 +577,18 @@ test('PowerShell installer resolves the signed snapshot channel and rejects chan
   });
   assert.equal(spawnSync(path.join(installDir, 'contexa.exe'), ['--version'], { encoding: 'utf8' }).stdout.trim(), version);
 
+  const namedDir = path.join(temp, 'latest-by-name');
+  fs.mkdirSync(namedDir);
+  fs.writeFileSync(path.join(namedDir, 'contexa.exe'), existing);
+  await withServer(releaseHandler(validFiles), async (base) => {
+    const result = await runWindowsInstaller({
+      ...windowsChannelInstallerEnv(base, namedDir, xml), CONTEXA_VERSION: 'latest',
+    });
+    assert.equal(result.code, 0, result.stderr || result.stdout);
+  });
+  assert.equal(spawnSync(path.join(namedDir, 'contexa.exe'), ['--version'], { encoding: 'utf8' }).stdout.trim(), version,
+    'latest installs the version the channel names');
+
   async function assertChannelFailure(label, releaseOptions, channelOptions) {
     const targetDir = path.join(temp, label);
     fs.mkdirSync(targetDir);
@@ -853,12 +865,16 @@ test('POSIX installer completes a signed Linux x64 installation against a fake r
       CONTEXA_HTTP_RETRIES: '1',
     };
     const scriptPath = sh.replace(/\\/g, '/');
-    const result = await run(gitSh, ['-c', `PATH='${posixShimDir}:/mingw64/bin:/usr/bin:/c/Windows/System32'; export PATH; exec '${scriptPath}'`], env);
-    assert.equal(result.code, 0, result.stderr || result.stdout);
-    const installed = path.join(installDir, 'contexa').replace(/\\/g, '/');
-    const versionResult = spawnSync(gitSh, [installed, '--version'], { encoding: 'utf8' });
-    assert.equal(versionResult.status, 0, versionResult.stderr);
-    assert.equal(versionResult.stdout.trim(), version);
+    for (const requested of ['', 'latest']) {
+      const installed = path.join(installDir, 'contexa').replace(/\\/g, '/');
+      fs.rmSync(installed, { force: true });
+      const result = await run(gitSh, ['-c', `PATH='${posixShimDir}:/mingw64/bin:/usr/bin:/c/Windows/System32'; export PATH; exec '${scriptPath}'`],
+        { ...env, CONTEXA_VERSION: requested });
+      assert.equal(result.code, 0, result.stderr || result.stdout);
+      const versionResult = spawnSync(gitSh, [installed, '--version'], { encoding: 'utf8' });
+      assert.equal(versionResult.status, 0, versionResult.stderr);
+      assert.equal(versionResult.stdout.trim(), version, `the channel's version for "${requested}"`);
+    }
   });
 });
 

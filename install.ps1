@@ -220,8 +220,9 @@ function Test-ReleaseManifestSignature {
 
 function Get-TargetRelease {
     param([string]$DownloadBase)
-    if (-not [string]::IsNullOrWhiteSpace($env:CONTEXA_VERSION)) {
-        $version = $env:CONTEXA_VERSION.Trim()
+    $version = ([string]$env:CONTEXA_VERSION).Trim()
+    # 'latest' means the version the signed channel names, the same as asking for no version.
+    if ($version -ne '' -and $version -ne 'latest') {
         if ($version -notmatch '^v[0-9A-Za-z][0-9A-Za-z._-]*$') { throw ('Invalid or empty release tag: ' + $version) }
         return [pscustomobject]@{
             ReleaseTag = $version
