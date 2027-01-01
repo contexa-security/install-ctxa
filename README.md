@@ -19,15 +19,17 @@ irm https://install.ctxa.ai/install.ps1 | iex
 
 Both commands install the latest version, so there is no version to look up. Run the same command again to update.
 
-Then, in your Spring Boot project:
+Then, in an empty folder (recommended for a first installation):
 
 ```sh
+mkdir contexa-demo
+cd contexa-demo
 contexa init
 ```
 
-On a computer with an NVIDIA graphics card of 8 GB or more and Docker, `contexa model install` in the same folder
-installs the Contexa decision model and sets the project up with it
-([requirements](https://docs.ctxa.ai/en/docs/install/installation-guide#cli-model)).
+It creates a sample application that takes you to your first decision. To apply Contexa to a Spring Boot project of your
+own, run `contexa init` in the project folder. When you choose to run the AI model on this computer, it installs the
+Contexa decision model too ([requirements](https://docs.ctxa.ai/en/docs/install/installation-guide#cli-model)).
 
 The installer prints that next step, and when the current terminal cannot see the new command yet,
 the one line that makes it available (`export PATH=...`). New terminals find it on their own:
@@ -96,14 +98,17 @@ irm https://install.ctxa.ai/install.ps1 | iex
 
 두 명령 모두 최신 버전을 설치하므로 버전을 확인할 필요가 없습니다. 업데이트할 때는 같은 명령을 다시 실행합니다.
 
-그다음 Spring Boot 프로젝트 폴더에서:
+그다음 빈 폴더에서 실행합니다(첫 설치에 권장):
 
 ```sh
+mkdir contexa-demo
+cd contexa-demo
 contexa init
 ```
 
-메모리 8GB 이상의 NVIDIA 그래픽 카드와 Docker가 있으면 같은 폴더에서 `contexa model install`로 Contexa 전용 판정
-모델을 설치하고 프로젝트를 설정할 수 있습니다([필요한 것](https://docs.ctxa.ai/ko/docs/install/installation-guide#cli-model)).
+예제 앱이 생성되어 첫 판정까지 바로 확인할 수 있습니다. 내 Spring Boot 프로젝트에 적용하려면 프로젝트 폴더에서
+`contexa init`을 실행합니다. AI 모델을 이 컴퓨터에서 실행하도록 선택하면 Contexa 전용 판정 모델도 함께 설치합니다
+([필요한 것](https://docs.ctxa.ai/ko/docs/install/installation-guide#cli-model)).
 
 설치가 끝나면 다음 단계를 알려 주고, 지금 터미널이 새 명령을 아직 모르면 바로 쓸 수 있는 한 줄
 (`export PATH=...`)도 알려 줍니다. 새 터미널은 따로 할 일이 없습니다. Linux/macOS는
