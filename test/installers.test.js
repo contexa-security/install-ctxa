@@ -139,7 +139,7 @@ test('public uninstall entrypoints reuse the installer without leaking control s
 
 test('Vercel routes explicit installer paths through the secured API contract', () => {
   const config = JSON.parse(read(vercelPath));
-  const stableRef = 'a9a42e8357792ebf536ead980de46a68af9a2da3';
+  const stableRef = 'ba1bcc2305d24a5904a249a0b2fe205b5288227f';
   assert.equal(config.env.CONTEXA_STABLE_INSTALLER_REF, stableRef);
   assert.equal(config.redirects, undefined,
     'direct redirects bypass the API response security headers');
@@ -200,10 +200,10 @@ test('api prioritizes explicit paths and exposes immutable version URLs', () => 
 
   const originalStableRef = process.env.CONTEXA_STABLE_INSTALLER_REF;
   try {
-    process.env.CONTEXA_STABLE_INSTALLER_REF = 'a9a42e8357792ebf536ead980de46a68af9a2da3';
+    process.env.CONTEXA_STABLE_INSTALLER_REF = 'ba1bcc2305d24a5904a249a0b2fe205b5288227f';
     const stable = invoke('/', 'WindowsPowerShell/5.1');
     assert.equal(stable.statusCode, 302);
-    assert.equal(stable.headers.location, 'https://raw.githubusercontent.com/contexa-security/install-ctxa/a9a42e8357792ebf536ead980de46a68af9a2da3/install.ps1');
+    assert.equal(stable.headers.location, 'https://raw.githubusercontent.com/contexa-security/install-ctxa/ba1bcc2305d24a5904a249a0b2fe205b5288227f/install.ps1');
     assert.equal(stable.headers['content-type'], 'text/plain; charset=utf-8');
     assert.equal(stable.headers['cache-control'], 'no-store');
     assert.equal(stable.headers['x-content-type-options'], 'nosniff');

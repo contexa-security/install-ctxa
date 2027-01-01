@@ -1,6 +1,6 @@
 {
   "env": {
-    "CONTEXA_STABLE_INSTALLER_REF": "a9a42e8357792ebf536ead980de46a68af9a2da3"
+    "CONTEXA_STABLE_INSTALLER_REF": "ba1bcc2305d24a5904a249a0b2fe205b5288227f"
   },
   "rewrites": [
     { "source": "/(.*)", "destination": "/api" }
