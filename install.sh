@@ -22,8 +22,8 @@ msg() {
       uninstalled) printf '%s' 'Contexa CLI 바이너리와 설치 프로그램 소유 PATH 항목을 제거했습니다. 프로젝트 파일은 변경하지 않았습니다.' ;;
       already_installed) printf '%s' ' 버전이 이미 설치되어 있어 파일을 교체하지 않았습니다.' ;;
       installed) printf '%s' ' 설치와 검증을 완료했습니다: ' ;;
-      next) printf '%s' '다음 단계 - Spring Boot 프로젝트 폴더에서 실행하세요:' ;;
-      no_project) printf '%s' '(프로젝트가 아직 없으면 빈 폴더에서 contexa init을 실행하면 예제 앱을 만들어 줍니다.)' ;;
+      next) printf '%s' '다음 단계 - 빈 폴더에서 실행하세요. 예제 앱이 만들어져 첫 판정까지 바로 확인할 수 있습니다:' ;;
+      own_project) printf '%s' '내 Spring Boot 프로젝트에 적용하려면 프로젝트 폴더에서 contexa init을 실행하세요.' ;;
       path_now) printf '%s' '이 터미널은 아직 새 명령을 모릅니다. 아래 한 줄을 실행하거나 새 터미널을 여세요:' ;;
       uninstall) printf '%s' '제거: curl -fsSL https://install.ctxa.ai/uninstall.sh | sh (프로젝트 reset은 별도)' ;;
       unsupported_action) printf '%s' '지원하지 않는 설치 작업' ;;
@@ -36,8 +36,8 @@ msg() {
       uninstalled) printf '%s' 'Contexa CLI binary and installer-owned PATH entry were removed. Project files were not changed.' ;;
       already_installed) printf '%s' ' is already installed; no file was replaced.' ;;
       installed) printf '%s' ' installed and verified for ' ;;
-      next) printf '%s' 'Next - run this in your Spring Boot project folder:' ;;
-      no_project) printf '%s' '(No project yet? Run contexa init in an empty folder and it creates a sample application.)' ;;
+      next) printf '%s' 'Next - run this in an empty folder. It creates a sample application that takes you to your first decision:' ;;
+      own_project) printf '%s' 'To apply it to a Spring Boot project of your own, run contexa init in the project folder.' ;;
       path_now) printf '%s' 'This terminal does not know the new command yet. Run this line, or open a new terminal:' ;;
       uninstall) printf '%s' 'Uninstall: curl -fsSL https://install.ctxa.ai/uninstall.sh | sh (project reset is separate)' ;;
       unsupported_action) printf '%s' 'Unsupported installer action' ;;
@@ -432,8 +432,8 @@ remove_profile_block() {
 # add its folder to PATH (a piped `curl | sh` cannot change the calling shell).
 print_next_steps() {
   printf '\n%s\n' "$(msg next)"
-  printf '%s\n' "  contexa init"
-  printf '%s\n' "$(msg no_project)"
+  printf '  %s\n' 'mkdir contexa-demo' 'cd contexa-demo' 'contexa init'
+  printf '%s\n' "$(msg own_project)"
   case ":$ORIGINAL_PATH:" in
     *":$INSTALL_DIR:"*) ;;
     *)

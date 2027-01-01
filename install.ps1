@@ -486,9 +486,11 @@ function Ensure-CommandPath {
 # terminals that were open before the installation do not.
 function Write-NextSteps {
     Write-Host ''
-    Write-Host ('  ' + (Select-InstallerText 'Next - run this in your Spring Boot project folder:' '64uk7J2MIOuLqOqzhCAtIFNwcmluZyBCb290IO2UhOuhnOygne2KuCDtj7TrjZTsl5DshJwg7Iuk7ZaJ7ZWY7IS47JqUOg=='))
+    Write-Host ('  ' + (Select-InstallerText 'Next - run this in an empty folder. It creates a sample application that takes you to your first decision:' '64uk7J2MIOuLqOqzhCAtIOu5iCDtj7TrjZTsl5DshJwg7Iuk7ZaJ7ZWY7IS47JqULiDsmIjsoJwg7JWx7J20IOunjOuTpOyWtOyguCDssqsg7YyQ7KCV6rmM7KeAIOuwlOuhnCDtmZXsnbjtlaAg7IiYIOyeiOyKteuLiOuLpDo='))
+    Write-Host '    mkdir contexa-demo'
+    Write-Host '    cd contexa-demo'
     Write-Host '    contexa init'
-    Write-Host ('  ' + (Select-InstallerText '(No project yet? Run contexa init in an empty folder and it creates a sample application.)' 'KO2UhOuhnOygne2KuOqwgCDslYTsp4Eg7JeG7Jy866m0IOu5iCDtj7TrjZTsl5DshJwgY29udGV4YSBpbml07J2EIOyLpO2Wie2VmOuptCDsmIjsoJwg7JWx7J2EIOunjOuTpOyWtCDspI3ri4jri6QuKQ=='))
+    Write-Host ('  ' + (Select-InstallerText 'To apply it to a Spring Boot project of your own, run contexa init in the project folder.' '64K0IFNwcmluZyBCb290IO2UhOuhnOygne2KuOyXkCDsoIHsmqntlZjroKTrqbQg7ZSE66Gc7KCd7Yq4IO2PtOuNlOyXkOyEnCBjb250ZXhhIGluaXTsnYQg7Iuk7ZaJ7ZWY7IS47JqULg=='))
     Write-Host ('  ' + (Select-InstallerText 'Terminals that were already open need to be reopened to find contexa.' '7J2066+4IOyXtOugpCDsnojrjZgg64uk66W4IO2EsOuvuOuEkOydgCDri6Tsi5wg7Je07Ja07JW8IGNvbnRleGEg66qF66C57J2EIOywvuyKteuLiOuLpC4='))
 }
 
